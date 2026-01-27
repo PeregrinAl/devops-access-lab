@@ -1,0 +1,489 @@
+Script started on 2026-01-27 23:38:09+03:00 [TERM="xterm-256color" TTY="/dev/pts/8" COLUMNS="177" LINES="21"]
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# kubectl get-contexts
+[?2004lerror: unknown command "get-contexts" for "kubectl"
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# kubectl get-contexts[K[K[K[K[K[K[K[K[K com[Kntexts
+[?2004lerror: the server doesn't have a resource type "contexts"
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [7mkubectl config get-contexts[27mkubectl config get-contexts
+[?2004lCURRENT   NAME               CLUSTER            AUTHINFO           NAMESPACE
+*         kind-kc            kind-kc            kind-kc            
+          kind-lab-cluster   kind-lab-cluster   kind-lab-cluster   
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [7mISSUER="https://keycloak:8443/realms/k8s"[27m
+[7mCLIENT_ID="kubernetes"[27m
+[7mCLUSTER="kind-kc"[27m
+
+[7mkubectl config set-credentials oidc-admin \[27m
+[7m  --exec-api-version=client.authentication.k8s.io/v1 \[27m
+[7m  --exec-command=kubectl \[27m
+[7m  --exec-arg=oidc-login --exec-arg=get-token \[27m
+[7m  --exec-arg=--oidc-issuer-url=${ISSUER} \[27m
+[7m  --exec-arg=--oidc-client-id=${CLIENT_ID}[27m
+
+[7mkubectl config set-credentials oidc-dev \[27m
+[7m  --exec-api-version=client.authentication.k8s.io/v1 \[27m
+[7m  --exec-command=kubectl \[27m
+[7m  --exec-arg=oidc-login --exec-arg=get-token \[27m
+[7m  --exec-arg=--oidc-issuer-url=${ISSUER} \[27m
+[7m  --exec-arg=--oidc-client-id=${CLIENT_ID}[27m
+
+[7mkubectl config set-context kc-oidc-admin --cluster=${CLUSTER} --user=oidc-admin[27m
+[7mkubectl config set-context kc-oidc-dev --cluster=${CLUSTER} --user=oidc-dev --namespace=team-a-dev[27m[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[CISSUER="https://keycloak:8443/realms/k8s"
+CLIENT_ID="kubernetes"
+CLUSTER="kind-kc"
+
+kubectl config set-credentials oidc-admin \
+  --exec-api-version=client.authentication.k8s.io/v1 \
+  --exec-command=kubectl \
+  --exec-arg=oidc-login --exec-arg=get-token \
+  --exec-arg=--oidc-issuer-url=${ISSUER} \
+  --exec-arg=--oidc-client-id=${CLIENT_ID}
+
+kubectl config set-credentials oidc-dev \
+  --exec-api-version=client.authentication.k8s.io/v1 \
+  --exec-command=kubectl \
+  --exec-arg=oidc-login --exec-arg=get-token \
+  --exec-arg=--oidc-issuer-url=${ISSUER} \
+  --exec-arg=--oidc-client-id=${CLIENT_ID}
+
+kubectl config set-context kc-oidc-admin --cluster=${CLUSTER} --user=oidc-admin
+kubectl config set-context kc-oidc-dev --cluster=${CLUSTER} --user=oidc-dev --namespace=team-a-dev
+[?2004lUser "oidc-admin" set.
+User "oidc-dev" set.
+Context "kc-oidc-admin" created.
+Context "kc-oidc-dev" created.
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# kubectl config set-context kc-oidc-dev --cluster=${CLUSTER} --user=oidc-dev --namespace=team-a-dev[19Padmin --cluster=${CLUSTER} --user=oidc-adminredentials oidc-dev   --exec-api-version=client.authentication.k8s.io/v1   --exec-command=kubectl   --exec-arg=oidc-login --exec-arg=get-token   --exec-arg=--oidc-issuer-url=${ISSUER}   --exec-arg=--oidc-client-id=${CLIENT_ID}[Aadmin   --exec-api-version=client.authentication.k8s.io/v1   --exec-command=kubectl   --exec-arg=oid[2@c-[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[CCLUSTER="kind-kc"[K
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[CIENT_ID="kubernetes"ISSUER="https://keycloak:8443/realms/k8s"[14Pkubectl config get-contexts[7Pget contexts
+[?2004lerror: the server doesn't have a resource type "contexts"
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# kubectl get contextsconfig set-context kc-oidc-dev --cluster=${CLUSTER} --user=oidc-dev --namespace=team-a-dev[19Padmin --cluster=${CLUSTER} --user=oidc-adminredentials oidc-dev   --exec-api-version=client.authentication.k8s.io/v1   --exec-command=kubectl   --exec-arg=oidc-login --exec-arg=get-token   --exec-arg=--oidc-issuer-url=${ISSUER}   --exec-arg=--oidc-client-id=${CLIENT_ID}[Aadmin   --exec-api-version=client.authentication.k8s.io/v1   --exec-command=kubectl   --exec-arg=oid[2@c-[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[CCLUSTER="kind-kc"[K
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[CIENT_ID="kubernetes"ISSUER="https://keycloak:8443/realms/k8s"[14Pkubectl config get-contexts[7Pget contextsconfig get-contexts
+[?2004lCURRENT   NAME               CLUSTER            AUTHINFO           NAMESPACE
+          kc-oidc-admin      kind-kc            oidc-admin         
+          kc-oidc-dev        kind-kc            oidc-dev           team-a-dev
+*         kind-kc            kind-kc            kind-kc            
+          kind-lab-cluster   kind-lab-cluster   kind-lab-cluster   
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# kubectl config get-contexts[7Pget contextsconfig set-context kc-oidc-dev --cluster=${CLUSTER} --user=oidc-dev --namespace=team-a-dev[19Padmin --cluster=${CLUSTER} --user=oidc-adminredentials oidc-dev   --exec-api-version=client.authentication.k8s.io/v1   --exec-command=kubectl   --exec-arg=oidc-login --exec-arg=get-token   --exec-arg=--oidc-issuer-url=${ISSUER}   --exec-arg=--oidc-client-id=${CLIENT_ID}[Aadmin   --exec-api-version=client.authentication.k8s.io/v1   --exec-command=kubectl   --exec-arg=oid[2@c-[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[CCLUSTER="kind-kc"[K
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[CIENT_ID="kubernetes"ISSUER="https://keycloak:8443/realms/k8s"[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[7mkubectl apply -f rbac-oidc-bindings.yaml[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl apply -f rbac-oidc-bindings.yaml[Crbac-oidc-bindings.yamlbrbac-oidc-bindings.yamlarbac-oidc-bindings.yamlcrbac-oidc-bindings.yaml-rbac-oidc-bindings.yamlprbac-oidc-bindings.yamlorbac-oidc-bindings.yamllrbac-oidc-bindings.yamlirbac-oidc-bindings.yamlcrbac-oidc-bindings.yamlyrbac-oidc-bindings.yaml.rbac-oidc-bindings.yaml[1Prbac-oidc-bindings.yaml/rbac-oidc-bindings.yaml
+[?2004lerror: the path "rbac-policy/rbac-oidc-bindings.yaml" does not exist
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# kubectl apply -f rbac-policy/rbac-oidc-bindings.yaml[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C
+[?2004lerror: the path "rbac-policy/rbac-oidc-bindings.yaml" does not exist
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# lw[Ks
+[?2004l[0m[01;34martifacts[0m  [01;34maudit[0m  [01;34melk[0m  [01;34midp[0m  [01;34mkind[0m  [01;34mrbac-policy[0m  script.sh  tls.crt  tls.key  typescript
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# cd rbac-policy/
+[?2004l[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-lab/rbac-policyroot@DESKTOP-1VS4M0S:~/devops-access-lab/rbac-policy# cd rbac-policy/ls[Kkubectl apply -f rbac-policy/rbac-oidc-bindings.yaml[C[C[C[1Poidc-bindings.yaml[1Poidc-bindings.yaml[1Poidc-bindings.yaml[1Poidc-bindings.yaml[1Poidc-bindings.yaml[1Poidc-bindings.yaml[1Poidc-bindings.yaml[1Poidc-bindings.yaml[1Poidc-bindings.yaml[1Poidc-bindings.yaml[1Pidc-bindings.yaml[1Poidc-bindings.yaml[1Poidc-bindings.yaml[1Poidc-bindings.yaml[1Poidc-bindings.yaml[1Poidc-bindings.yaml[1Poidc-bindings.yaml[C[C[C[C[C[C[C[C[C[C[C[C[C[1P.yaml[1P.yaml[1P.yaml[1P.yaml[1P.yaml[1P.yaml[1P.yaml[1P.yaml[1P.yaml
+[?2004lclusterrolebinding.rbac.authorization.k8s.io/oidc-admin-binding created
+Error from server (NotFound): error when creating "oidc.yaml": namespaces "team-a-dev" not found
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-lab/rbac-policyroot@DESKTOP-1VS4M0S:~/devops-access-lab/rbac-policy# [7mkubectl config current-context[27m
+[7mkubectl get ns[27m
+[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl config current-context
+kubectl get ns
+[A
+[?2004lkind-kc
+NAME                 STATUS   AGE
+default              Active   16m
+kube-node-lease      Active   16m
+kube-public          Active   16m
+kube-system          Active   16m
+local-path-storage   Active   16m
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-lab/rbac-policyroot@DESKTOP-1VS4M0S:~/devops-access-lab/rbac-policy# [7mkubectl create ns team-a-dev[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl create ns team-a-dev
+[A
+[?2004lnamespace/team-a-dev created
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-lab/rbac-policyroot@DESKTOP-1VS4M0S:~/devops-access-lab/rbac-policy# kubectl create ns team-a-devget ns[Kconfig current-context
+[?2004lkind-kc
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-lab/rbac-policyroot@DESKTOP-1VS4M0S:~/devops-access-lab/rbac-policy# [7mkubectl get clusterrolebinding oidc-admin-binding -o wide[27m
+[7mkubectl -n team-a-dev get rolebinding oidc-developer-binding -o wide[27m
+[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl get clusterrolebinding oidc-admin-binding -o wide
+kubectl -n team-a-dev get rolebinding oidc-developer-binding -o wide
+[A
+[?2004lNAME                 ROLE                        AGE   USERS   GROUPS   SERVICEACCOUNTS
+oidc-admin-binding   ClusterRole/cluster-admin   98s           admin    
+Error from server (NotFound): rolebindings.rbac.authorization.k8s.io "oidc-developer-binding" not found
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-lab/rbac-policyroot@DESKTOP-1VS4M0S:~/devops-access-lab/rbac-policy# [7mkubectl get ns | grep team-a-dev || kubectl create ns team-a-dev[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl get ns | grep team-a-dev || kubectl create ns team-a-dev
+[?2004l[01;31m[Kteam-a-dev[m[K           Active   2m28s
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-lab/rbac-policyroot@DESKTOP-1VS4M0S:~/devops-access-lab/rbac-policy# cd ..
+[?2004l[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [7mkubectl apply -f policy.yaml[27m
+[7mkubectl apply -f oidc-bindings.yaml[27m
+[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl apply -f policy.yaml
+kubectl apply -f oidc-bindings.yaml[C[C[C[1P.yaml[1P.yaml[1P.yaml[1P.yaml[1P.yaml[1P.yaml[1P.yaml[1P.yaml[1P.yamlroidc.yamlboidc.yamlaoidc.yamlcoidc.yaml-oidc.yamlpoidc.yaml[Coidc.yamlloidc.yamlioidc.yamlcoidc.yamleoidc.yaml[1Poidc.yamlyoidc.yaml/oidc.yaml[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Crpolicy.yamlbpolicy.yamlapolicy.yamlcpolicy.yaml/policy.yaml[1Ppolicy.yaml=policy.yaml[1Ppolicy.yaml-policy.yaml[Cpolicy.yamlopolicy.yamllpolicy.yamlipolicy.yamlcpolicy.yamlypolicy.yaml/policy.yaml
+
+[?2004lWarning: resource namespaces/team-a-dev is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+namespace/team-a-dev configured
+namespace/infra created
+serviceaccount/developer-sa created
+serviceaccount/admin-sa created
+clusterrole.rbac.authorization.k8s.io/admin-role created
+role.rbac.authorization.k8s.io/developer-role created
+clusterrolebinding.rbac.authorization.k8s.io/admin-binding created
+rolebinding.rbac.authorization.k8s.io/developer-binding created
+clusterrolebinding.rbac.authorization.k8s.io/oidc-admin-binding unchanged
+rolebinding.rbac.authorization.k8s.io/oidc-developer-binding created
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [7mkubectl config get-contexts[27mkubectl config get-contexts
+[?2004lCURRENT   NAME               CLUSTER            AUTHINFO           NAMESPACE
+          kc-oidc-admin      kind-kc            oidc-admin         
+          kc-oidc-dev        kind-kc            oidc-dev           team-a-dev
+*         kind-kc            kind-kc            kind-kc            
+          kind-lab-cluster   kind-lab-cluster   kind-lab-cluster   
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [7mkubectl -n team-a-dev get rolebindings[27mkubectl -n team-a-dev get rolebindings
+[?2004lNAME                     ROLE                  AGE
+developer-binding        Role/developer-role   27s
+oidc-developer-binding   Role/developer-role   27s
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [7mkubectl get clusterrolebindings | grep oidc[27mkubectl get clusterrolebindings | grep oidc
+[?2004l[01;31m[Koidc[m[K-admin-binding                                              ClusterRole/cluster-admin                                                          6m46s
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [7mkubectl get clusterrolebinding oidc-admin-binding -o wide[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl get clusterrolebinding oidc-admin-binding -o wide
+[?2004lNAME                 ROLE                        AGE    USERS   GROUPS   SERVICEACCOUNTS
+oidc-admin-binding   ClusterRole/cluster-admin   7m5s           admin    
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [7mkubectl -n team-a-dev get rolebinding oidc-developer-binding -o wide[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl -n team-a-dev get rolebinding oidc-developer-binding -o wide
+[?2004lNAME                     ROLE                  AGE   USERS   GROUPS      SERVICEACCOUNTS
+oidc-developer-binding   Role/developer-role   64s           developer   
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [7mkubectl config use-context kc-oidc-dev[27m
+
+[7mkubectl get pods -n team-a-dev[27m
+[7mkubectl auth can-i create deployments -n team-a-dev[27m
+[7mkubectl auth can-i get secrets -n team-a-dev[27m
+[7mkubectl auth can-i get pods -n kube-system[27m
+[7mkubectl auth can-i get nodes[27m
+[A[A[A[A[A[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl config use-context kc-oidc-dev
+
+kubectl get pods -n team-a-dev
+kubectl auth can-i create deployments -n team-a-dev
+kubectl auth can-i get secrets -n team-a-dev
+kubectl auth can-i get pods -n kube-system
+kubectl auth can-i get nodes
+[A
+[?2004lSwitched to context "kc-oidc-dev".
+Error in configuration: interactiveMode must be specified for oidc-dev to use exec authentication plugin
+error: interactiveMode must be specified for oidc-dev to use exec authentication plugin
+error: interactiveMode must be specified for oidc-dev to use exec authentication plugin
+error: interactiveMode must be specified for oidc-dev to use exec authentication plugin
+error: interactiveMode must be specified for oidc-dev to use exec authentication plugin
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [7mkubectl config set-credentials oidc-dev \[27m
+[7m  --exec-api-version=client.authentication.k8s.io/v1 \[27m
+[7m  --exec-command=kubectl \[27m
+[7m  --exec-arg=oidc-login --exec-arg=get-token \[27m
+[7m  --exec-arg=--oidc-issuer-url=https://keycloak:8443/realms/k8s \[27m
+[7m  --exec-arg=--oidc-client-id=kubernetes \[27m
+[7m  --exec-interactive-mode=IfAvailable[27m
+
+[7mkubectl config set-credentials oidc-admin \[27m
+[7m  --exec-api-version=client.authentication.k8s.io/v1 \[27m
+[7m  --exec-command=kubectl \[27m
+[7m  --exec-arg=oidc-login --exec-arg=get-token \[27m
+[7m  --exec-arg=--oidc-issuer-url=https://keycloak:8443/realms/k8s \[27m
+[7m  --exec-arg=--oidc-client-id=kubernetes \[27m
+[7m  --exec-interactive-mode=IfAvailable[27m[A[A[A[A[A[A[A[A[A[A[A[A[A[A]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# kubectl config set-credentials oidc-dev \
+  --exec-api-version=client.authentication.k8s.io/v1 \
+  --exec-command=kubectl \
+  --exec-arg=oidc-login --exec-arg=get-token \
+  --exec-arg=--oidc-issuer-url=https://keycloak:8443/realms/k8s \
+  --exec-arg=--oidc-client-id=kubernetes \
+  --exec-interactive-mode=IfAvailable
+
+kubectl config set-credentials oidc-admin \
+  --exec-api-version=client.authentication.k8s.io/v1 \
+  --exec-command=kubectl \
+  --exec-arg=oidc-login --exec-arg=get-token \
+  --exec-arg=--oidc-issuer-url=https://keycloak:8443/realms/k8s \
+  --exec-arg=--oidc-client-id=kubernetes \
+  --exec-interactive-mode=IfAvailable
+[?2004lUser "oidc-dev" set.
+User "oidc-admin" set.
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# v[K[7mkubectl config use-context kc-oidc-dev[27mkubectl config use-context kc-oidc-dev
+[?2004lSwitched to context "kc-oidc-dev".
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [7mkubectl get pods -n team-a-dev[27m
+[7mkubectl auth can-i create deployments -n team-a-dev[27m
+[7mkubectl auth can-i get secrets -n team-a-dev[27m
+[7mkubectl auth can-i get pods -n kube-system[27m
+[7mkubectl auth can-i get nodes[27m[A[A[A[A]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# kubectl get pods -n team-a-dev
+kubectl auth can-i create deployments -n team-a-dev
+kubectl auth can-i get secrets -n team-a-dev
+kubectl auth can-i get pods -n kube-system
+kubectl auth can-i get nodes
+[?2004lerror: get-token: authentication error: oidc error: oidc discovery error: Get "https://keycloak:8443/realms/k8s/.well-known/openid-configuration": dial tcp: lookup keycloak on 172.20.208.1:53: read udp 172.20.217.129:40569->172.20.208.1:53: i/o timeout
+Unable to connect to the server: getting credentials: exec: executable kubectl failed with exit code 1
+error: get-token: authentication error: oidc error: oidc discovery error: Get "https://keycloak:8443/realms/k8s/.well-known/openid-configuration": dial tcp: lookup keycloak on 172.20.208.1:53: read udp 172.20.217.129:33286->172.20.208.1:53: i/o timeout
+error: get-token: authentication error: oidc error: oidc discovery error: Get "https://keycloak:8443/realms/k8s/.well-known/openid-configuration": dial tcp: lookup keycloak on 172.20.208.1:53: read udp 172.20.217.129:48889->172.20.208.1:53: i/o timeout
+Unable to connect to the server: getting credentials: exec: executable kubectl failed with exit code 1
+error: get-token: authentication error: oidc error: oidc discovery error: Get "https://keycloak:8443/realms/k8s/.well-known/openid-configuration": dial tcp: lookup keycloak on 172.20.208.1:53: read udp 172.20.217.129:60345->172.20.208.1:53: i/o timeout
+error: get-token: authentication error: oidc error: oidc discovery error: Get "https://keycloak:8443/realms/k8s/.well-known/openid-configuration": dial tcp: lookup keycloak on 172.20.208.1:53: read udp 172.20.217.129:48054->172.20.208.1:53: i/o timeout
+Unable to connect to the server: getting credentials: exec: executable kubectl failed with exit code 1
+error: get-token: authentication error: oidc error: oidc discovery error: Get "https://keycloak:8443/realms/k8s/.well-known/openid-configuration": dial tcp: lookup keycloak on 172.20.208.1:53: read udp 172.20.217.129:43644->172.20.208.1:53: i/o timeout
+
+^Z
+[1]+  Stopped                 kubectl auth can-i get pods -n kube-system
+^Z
+[2]+  Stopped                 kubectl auth can-i get nodes
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [7mecho "127.0.0.1 keycloak" | sudo tee -a /etc/hosts[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cecho "127.0.0.1 keycloak" | sudo tee -a /etc/hosts
+[A
+[?2004l127.0.0.1 keycloak
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [7mkubectl get pods -n team-a-dev[27m
+[7mkubectl auth can-i create deployments -n team-a-dev[27m
+[7mkubectl auth can-i get secrets -n team-a-dev[27m
+[7mkubectl auth can-i get pods -n kube-system[27m
+[7mkubectl auth can-i get nodes[27m[A[A[A[A]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# kubectl get pods -n team-a-dev
+kubectl auth can-i create deployments -n team-a-dev
+kubectl auth can-i get secrets -n team-a-dev
+kubectl auth can-i get pods -n kube-system
+kubectl auth can-i get nodes
+[?2004l^Z
+[3]+  Stopped                 kubectl get pods -n team-a-dev
+^Z
+[4]+  Stopped                 kubectl auth can-i create deployments -n team-a-dev
+^Z
+[5]+  Stopped                 kubectl auth can-i get secrets -n team-a-dev
+^Z
+[6]+  Stopped                 kubectl auth can-i get pods -n kube-system
+^Z
+[7]+  Stopped                 kubectl auth can-i get nodes
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# kubectl auth can-i get nodes
+[?2004ldev
+^Z
+[8]+  Stopped                 kubectl auth can-i get nodes
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [7mgetent hosts keycloak[27mgetent hosts keycloak
+[?2004l127.0.0.1       keycloak
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [7mcurl -vk https://keycloak:8443/realms/k8s/.well-known/openid-configuration | head[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccurl -vk https://keycloak:8443/realms/k8s/.well-known/openid-configuration | head
+[?2004l  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:8443...
+* Connected to keycloak (127.0.0.1) port 8443 (#0)
+* ALPN, offering h2
+* ALPN, offering http/1.1
+* TLSv1.0 (OUT), TLS header, Certificate Status (22):
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+* TLSv1.2 (IN), TLS header, Certificate Status (22):
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.2 (IN), TLS header, Finished (20):
+{ [5 bytes data]
+* TLSv1.2 (IN), TLS header, Supplemental data (23):
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [41 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [830 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [264 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.2 (OUT), TLS header, Finished (20):
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.2 (OUT), TLS header, Supplemental data (23):
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384
+* ALPN, server accepted to use h2
+* Server certificate:
+*  subject: CN=keycloak
+*  start date: Jan 27 20:11:26 2026 GMT
+*  expire date: Jan 27 20:11:26 2027 GMT
+*  issuer: CN=keycloak
+*  SSL certificate verify result: self-signed certificate (18), continuing anyway.
+* Using HTTP2, server supports multiplexing
+* Connection state changed (HTTP/2 confirmed)
+* Copying HTTP/2 data in stream buffer to connection buffer after upgrade: len=0
+* TLSv1.2 (OUT), TLS header, Supplemental data (23):
+} [5 bytes data]
+* TLSv1.2 (OUT), TLS header, Supplemental data (23):
+} [5 bytes data]
+* TLSv1.2 (OUT), TLS header, Supplemental data (23):
+} [5 bytes data]
+* Using Stream ID: 1 (easy handle 0x6343696e1eb0)
+* TLSv1.2 (OUT), TLS header, Supplemental data (23):
+} [5 bytes data]
+> GET /realms/k8s/.well-known/openid-configuration HTTP/2
+> Host: keycloak:8443
+> user-agent: curl/7.81.0
+> accept: */*
+> 
+* TLSv1.2 (IN), TLS header, Supplemental data (23):
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [1086 bytes data]
+* TLSv1.2 (IN), TLS header, Supplemental data (23):
+{ [5 bytes data]
+* Connection state changed (MAX_CONCURRENT_STREAMS == 4294967295)!
+* TLSv1.2 (OUT), TLS header, Supplemental data (23):
+} [5 bytes data]
+* TLSv1.2 (IN), TLS header, Supplemental data (23):
+{ [5 bytes data]
+* TLSv1.2 (IN), TLS header, Supplemental data (23):
+{ [5 bytes data]
+< HTTP/2 200 
+< content-length: 6456
+< cache-control: no-cache, must-revalidate, no-transform, no-store
+< content-type: application/json
+< referrer-policy: no-referrer
+< strict-transport-security: max-age=31536000; includeSubDomains
+< x-content-type-options: nosniff
+< x-frame-options: SAMEORIGIN
+< x-robots-tag: none
+< 
+{ [6456 bytes data]
+100  6456  100  6456    0     0  25683      0 --:--:-- --:--:-- --:--:-- 26243
+* Connection #0 to host keycloak left intact
+{"issuer":"https://keycloak:8443/realms/k8s","authorization_endpoint":"https://keycloak:8443/realms/k8s/protocol/openid-connect/auth","token_endpoint":"https://keycloak:8443/realms/k8s/protocol/openid-connect/token","introspection_endpoint":"https://keycloak:8443/realms/k8s/protocol/openid-connect/token/introspect","userinfo_endpoint":"https://keycloak:8443/realms/k8s/protocol/openid-connect/userinfo","end_session_endpoint":"https://keycloak:8443/realms/k8s/protocol/openid-connect/logout","frontchannel_logout_session_supported":true,"frontchannel_logout_supported":true,"jwks_uri":"https://keycloak:8443/realms/k8s/protocol/openid-connect/certs","check_session_iframe":"https://keycloak:8443/realms/k8s/protocol/openid-connect/login-status-iframe.html","grant_types_supported":["authorization_code","client_credentials","implicit","password","refresh_token","urn:ietf:params:oauth:grant-type:device_code","urn:ietf:params:oauth:grant-type:token-exchange","urn:ietf:params:oauth:grant-type:uma-ticket","urn:openid:params:grant-type:ciba"],"acr_values_supported":["0","1"],"response_types_supported":["code","none","id_token","token","id_token token","code id_token","code token","code id_token token"],"subject_types_supported":["public","pairwise"],"prompt_values_supported":["none","login","consent"],"id_token_signing_alg_values_supported":["PS384","RS384","EdDSA","ES384","HS256","HS512","ES256","RS256","HS384","ES512","PS256","PS512","RS512"],"id_token_encryption_alg_values_supported":["ECDH-ES+A256KW","ECDH-ES+A192KW","ECDH-ES+A128KW","RSA-OAEP","RSA-OAEP-256","RSA1_5","ECDH-ES"],"id_token_encryption_enc_values_supported":["A256GCM","A192GCM","A128GCM","A128CBC-HS256","A192CBC-HS384","A256CBC-HS512"],"userinfo_signing_alg_values_supported":["PS384","RS384","EdDSA","ES384","HS256","HS512","ES256","RS256","HS384","ES512","PS256","PS512","RS512","none"],"userinfo_encryption_alg_values_supported":["ECDH-ES+A256KW","ECDH-ES+A192KW","ECDH-ES+A128KW","RSA-OAEP","RSA-OAEP-256","RSA1_5","ECDH-ES"],"userinfo_encryption_enc_values_supported":["A256GCM","A192GCM","A128GCM","A128CBC-HS256","A192CBC-HS384","A256CBC-HS512"],"request_object_signing_alg_values_supported":["PS384","RS384","EdDSA","ES384","HS256","HS512","ES256","RS256","HS384","ES512","PS256","PS512","RS512","none"],"request_object_encryption_alg_values_supported":["ECDH-ES+A256KW","ECDH-ES+A192KW","ECDH-ES+A128KW","RSA-OAEP","RSA-OAEP-256","RSA1_5","ECDH-ES"],"request_object_encryption_enc_values_supported":["A256GCM","A192GCM","A128GCM","A128CBC-HS256","A192CBC-HS384","A256CBC-HS512"],"response_modes_supported":["query","fragment","form_post","query.jwt","fragment.jwt","form_post.jwt","jwt"],"registration_endpoint":"https://keycloak:8443/realms/k8s/clients-registrations/openid-connect","token_endpoint_auth_methods_supported":["private_key_jwt","client_secret_basic","client_secret_post","tls_client_auth","client_secret_jwt"],"token_endpoint_auth_signing_alg_values_supported":["PS384","RS384","EdDSA","ES384","HS256","HS512","ES256","RS256","HS384","ES512","PS256","PS512","RS512"],"introspection_endpoint_auth_methods_supported":["private_key_jwt","client_secret_basic","client_secret_post","tls_client_auth","client_secret_jwt"],"introspection_endpoint_auth_signing_alg_values_supported":["PS384","RS384","EdDSA","ES384","HS256","HS512","ES256","RS256","HS384","ES512","PS256","PS512","RS512"],"authorization_signing_alg_values_supported":["PS384","RS384","EdDSA","ES384","HS256","HS512","ES256","RS256","HS384","ES512","PS256","PS512","RS512"],"authorization_encryption_alg_values_supported":["ECDH-ES+A256KW","ECDH-ES+A192KW","ECDH-ES+A128KW","RSA-OAEP","RSA-OAEP-256","RSA1_5","ECDH-ES"],"authorization_encryption_enc_values_supported":["A256GCM","A192GCM","A128GCM","A128CBC-HS256","A192CBC-HS384","A256CBC-HS512"],"claims_supported":["iss","sub","aud","exp","iat","auth_time","name","given_name","family_name","preferred_username","email","acr","azp","nonce"],"claim_types_supported":["normal"],"claims_parameter_supported":true,"scopes_supported":["openid","email","roles","phone","address","web-origins","offline_access","acr","microprofile-jwt","organization","basic","profile","service_account"],"request_parameter_supported":true,"request_uri_parameter_supported":true,"require_request_uri_registration":true,"code_challenge_methods_supported":["plain","S256"],"tls_client_certificate_bound_access_tokens":true,"dpop_signing_alg_values_supported":["PS384","RS384","EdDSA","ES384","ES256","RS256","ES512","PS256","PS512","RS512"],"revocation_endpoint":"https://keycloak:8443/realms/k8s/protocol/openid-connect/revoke","revocation_endpoint_auth_methods_supported":["private_key_jwt","client_secret_basic","client_secret_post","tls_client_auth","client_secret_jwt"],"revocation_endpoint_auth_signing_alg_values_supported":["PS384","RS384","EdDSA","ES384","HS256","HS512","ES256","RS256","HS384","ES512","PS256","PS512","RS512"],"backchannel_logout_supported":true,"backchannel_logout_session_supported":true,"device_authorization_endpoint":"https://keycloak:8443/realms/k8s/protocol/openid-connect/auth/device","backchannel_token_delivery_modes_supported":["poll","ping"],"backchannel_authentication_endpoint":"https://keycloak:8443/realms/k8s/protocol/openid-connect/ext/ciba/auth","backchannel_authentication_request_signing_alg_values_supported":["PS384","RS384","EdDSA","ES384","ES256","RS256","ES512","PS256","PS512","RS512"],"require_pushed_authorization_requests":false,"pushed_authorization_request_endpoint":"https://keycloak:8443/realms/k8s/protocol/openid-connect/ext/par/request","mtls_endpoint_aliases":{"token_endpoint":"https://keycloak:8443/realms/k8s/protocol/openid-connect/token","revocation_endpoint":"https://keycloak:8443/realms/k8s/protocol/openid-connect/revoke","introspection_endpoint":"https://keycloak:8443/realms/k8s/protocol/openid-connect/token/introspect","device_authorization_endpoint":"https://keycloak:8443/realms/k8s/protocol/openid-connect/auth/device","registration_endpoint":"https://keycloak:8443/realms/k8s/clients-registrations/openid-connect","userinfo_endpoint":"https://keycloak:8443/realms/k8s/protocol/openid-connect/userinfo","pushed_authorization_request_endpoint":"https://keycloak:8443/realms/k8s/protocol/openid-connect/ext/par/request","backchannel_authentication_endpoint":"https://keycloak:8443/realms/k8s/protocol/openid-connect/ext/ciba/auth"},"authorization_response_iss_parameter_supported":true}[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# 
+[?2004l[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# 
+[?2004l[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# 
+[?2004l[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [7mdocker exec -it kc-control-plane bash -lc \[27m
+[7m'curl -sS https://keycloak:8443/realms/k8s/.well-known/openid-configuration | head'[27m
+[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cdocker exec -it kc-control-plane bash -lc \
+'curl -sS https://keycloak:8443/realms/k8s/.well-known/openid-configuration | head'
+[A
+[?2004lcurl: (60) SSL certificate problem: self-signed certificate
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [7mdocker exec -it kc-control-plane bash -lc \[27m
+[7m'curl -sS https://keycloak:8443/realms/k8s/.well-known/openid-configuration | head'[27m[Adocker exec -it kc-control-plane bash -lc \
+'curl -sS https://keycloak:8443/realms/k8s/.well-known/openid-configuration | head'
+[?2004lcurl: (60) SSL certificate problem: self-signed certificate
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [7mdocker exec -it kc-control-plane bash -lc \[27m
+[7m'cat /etc/kubernetes/manifests/kube-apiserver.yaml | grep oidc'[27m[Adocker exec -it kc-control-plane bash -lc \
+'cat /etc/kubernetes/manifests/kube-apiserver.yaml | grep oidc'
+[?2004l    - --oidc-ca-file=/etc/kubernetes/pki/keycloak-ca.crt
+    - --oidc-client-id=kubernetes
+    - --oidc-groups-claim=groups
+    - --oidc-groups-prefix=
+    - --oidc-issuer-url=https://keycloak:8443/realms/k8s
+    - --oidc-username-claim=preferred_username
+    - --oidc-username-prefix=-
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [7mdocker exec -it kc-control-plane bash -lc \[27m
+[7m'curl -sS https://keycloak:8443/realms/k8s/.well-known/openid-configuration | head'[27m
+[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cdocker exec -it kc-control-plane bash -lc \
+'curl -sS https://keycloak:8443/realms/k8s/.well-known/openid-configuration | head'
+[A
+[?2004lcurl: (60) SSL certificate problem: self-signed certificate
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# docker exec -it kc-control-plane bash -lc 'curl -sS https://keycloak:8443/realms/k8s/.well-known/openid-configuration | head'
+[?2004lcurl: (60) SSL certificate problem: self-signed certificate
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# docker exec -it kc-control-plane bash -lc 'curl -sS https://keycloak:8443/realms/k8s/.well-known/openid-configuration | head'
+[?2004lcurl: (60) SSL certificate problem: self-signed certificate
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# 
+[?2004l[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# docker exec -it kc-control-plane bash -lc 'curl -sS https://keycloak:8443/realms/k8s/.well-known/openid-configuration | head'
+[?2004lcurl: (60) SSL certificate problem: self-signed certificate
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [K]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [K]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [K]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [K]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [K]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [7mdocker exec -it kc-control-plane bash -lc \[27m
+[7m'cat /etc/kubernetes/manifests/kube-apiserver.yaml | grep oidc'[27m[Adocker exec -it kc-control-plane bash -lc \
+'cat /etc/kubernetes/manifests/kube-apiserver.yaml | grep oidc'
+[?2004l    - --oidc-ca-file=/etc/kubernetes/pki/keycloak-ca.crt
+    - --oidc-client-id=kubernetes
+    - --oidc-groups-claim=groups
+    - --oidc-groups-prefix=
+    - --oidc-issuer-url=https://keycloak:8443/realms/k8s
+    - --oidc-username-claim=preferred_username
+    - --oidc-username-prefix=-
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [7mkubectl get clusterrolebinding oidc-admin-binding -o yaml[27m
+[7mkubectl -n team-a-dev get rolebinding oidc-developer-binding -o yaml[27m
+[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl get clusterrolebinding oidc-admin-binding -o yaml
+kubectl -n team-a-dev get rolebinding oidc-developer-binding -o yaml
+[A
+[?2004l
+
+^Z
+[9]+  Stopped                 kubectl get clusterrolebinding oidc-admin-binding -o yaml
+kubectl config use-context kind-kc
+
+^Z
+[10]+  Stopped                 kubectl -n team-a-dev get rolebinding oidc-developer-binding -o yaml
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [7mkubectl config use-context kind-kc[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl config use-context kind-kc
+[A
+[?2004lSwitched to context "kind-kc".
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [7mkubectl get clusterrolebinding oidc-admin-binding -o yaml | head -50[27m
+[7mkubectl -n team-a-dev get rolebinding oidc-developer-binding -o yaml | head -60[27m
+[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl get clusterrolebinding oidc-admin-binding -o yaml | head -50
+kubectl -n team-a-dev get rolebinding oidc-developer-binding -o yaml | head -60
+[A
+[?2004lapiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"ClusterRoleBinding","metadata":{"annotations":{},"name":"oidc-admin-binding"},"roleRef":{"apiGroup":"rbac.authorization.k8s.io","kind":"ClusterRole","name":"cluster-admin"},"subjects":[{"apiGroup":"rbac.authorization.k8s.io","kind":"Group","name":"admin"}]}
+  creationTimestamp: "2026-01-27T20:42:20Z"
+  name: oidc-admin-binding
+  resourceVersion: "1636"
+  uid: 42bea2a5-7bd5-43e1-ae56-a6eb8cf24acc
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: admin
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"RoleBinding","metadata":{"annotations":{},"name":"oidc-developer-binding","namespace":"team-a-dev"},"roleRef":{"apiGroup":"rbac.authorization.k8s.io","kind":"Role","name":"developer-role"},"subjects":[{"apiGroup":"rbac.authorization.k8s.io","kind":"Group","name":"developer"}]}
+  creationTimestamp: "2026-01-27T20:48:30Z"
+  name: oidc-developer-binding
+  namespace: team-a-dev
+  resourceVersion: "2130"
+  uid: d09589c5-56b2-4d08-b451-2701cbb1a208
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: developer-role
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: developer
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# [7mkubectl oidc-login get-token \[27m
+[7m  --oidc-issuer-url=https://keycloak:8443/realms/k8s \[27m
+[7m  --oidc-client-id=kubernetes \[27m
+[7m  --insecure-skip-tls-verify \[27m
+[7m  --grant-type=authcode-keyboard[27m
+[A[A[A[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl oidc-login get-token \
+  --oidc-issuer-url=https://keycloak:8443/realms/k8s \
+  --oidc-client-id=kubernetes \
+  --insecure-skip-tls-verify \
+  --grant-type=authcode-keyboard
+[A
+[?2004lPlease visit the following URL in your browser: https://keycloak:8443/realms/k8s/protocol/openid-connect/auth?access_type=offline&client_id=kubernetes&code_challenge=XaAUANEJJF4YD5cm1YBCgHYWTajXVPMyX6aNWZ_pdqk&code_challenge_method=S256&nonce=uDwefPMppNOGrM2gWlwnFBJuku-AVpXBtf69p8czadc&response_type=code&scope=openid&state=ciKFyz0hD6TzG4I-uOT1QEck9tbgClgMsjLhpwJHJLw
+Enter code: ^Z
+[11]+  Stopped                 kubectl oidc-login get-token --oidc-issuer-url=https://keycloak:8443/realms/k8s --oidc-client-id=kubernetes --insecure-skip-tls-verify --grant-type=authcode-keyboard
+[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# 
+[?2004l[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# 
+[?2004l[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# 
+[?2004l[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# 
+[?2004l[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# 
+[?2004l[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# 
+[?2004l[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# 
+[?2004l[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# 
+[?2004l[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# 
+[?2004l[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# 
+[?2004l[?2004h]0;root@DESKTOP-1VS4M0S: ~/devops-access-labroot@DESKTOP-1VS4M0S:~/devops-access-lab# 
