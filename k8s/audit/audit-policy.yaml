@@ -1,0 +1,28 @@
+apiVersion: audit.k8s.io/v1
+kind: Policy
+omitStages:
+  - "RequestReceived"
+
+rules:
+  # Все запросы — хотя бы метаданные
+  - level: Metadata
+
+  # Аутентификация/авторизация проверки (когда kubectl делает can-i/проверки)
+  - level: RequestResponse
+    resources:
+      - group: "authentication.k8s.io"
+        resources: ["tokenreviews"]
+      - group: "authorization.k8s.io"
+        resources: ["subjectaccessreviews", "selfsubjectaccessreviews", "selfsubjectrulesreviews"]
+
+  # Изменения RBAC — логируем максимально подробно
+  - level: RequestResponse
+    resources:
+      - group: "rbac.authorization.k8s.io"
+        resources: ["roles", "rolebindings", "clusterroles", "clusterrolebindings"]
+
+  # Доступ к секретам — только метаданные (без утечки содержимого)
+  - level: Metadata
+    resources:
+      - group: ""
+        resources: ["secrets"]
