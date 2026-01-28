@@ -1,0 +1,19 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"RoleBinding","metadata":{"annotations":{},"name":"oidc-developer-binding","namespace":"team-a-dev"},"roleRef":{"apiGroup":"rbac.authorization.k8s.io","kind":"Role","name":"developer-role"},"subjects":[{"apiGroup":"rbac.authorization.k8s.io","kind":"Group","name":"developer"}]}
+  creationTimestamp: "2026-01-28T08:46:01Z"
+  name: oidc-developer-binding
+  namespace: team-a-dev
+  resourceVersion: "578"
+  uid: ef9dcc36-11bc-4237-a0dd-3e7d3ae42541
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: developer-role
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: developer

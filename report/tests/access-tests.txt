@@ -1,0 +1,13 @@
+No resources found in team-a-dev namespace.
+Error from server (Forbidden): secrets is forbidden: User "dev1" cannot list resource "secrets" in API group "" in the namespace "team-a-dev"
+Error from server (Forbidden): pods is forbidden: User "dev1" cannot list resource "pods" in API group "" in the namespace "kube-system"
+Error from server (Forbidden): pods is forbidden: User "dev1" cannot list resource "pods" in API group "" in the namespace "infra"
+NAME                                       READY   STATUS    RESTARTS   AGE
+coredns-7d764666f9-qb28j                   1/1     Running   0          3h40m
+coredns-7d764666f9-xvq7p                   1/1     Running   0          3h40m
+etcd-kc-control-plane                      1/1     Running   0          3h40m
+kindnet-5c54b                              1/1     Running   0          3h40m
+kube-apiserver-kc-control-plane            1/1     Running   0          3h40m
+kube-controller-manager-kc-control-plane   1/1     Running   0          3h40m
+kube-proxy-67ms8                           1/1     Running   0          3h40m
+kube-scheduler-kc-control-plane            1/1     Running   0          3h40m

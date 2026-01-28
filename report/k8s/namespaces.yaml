@@ -1,0 +1,39 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Namespace","metadata":{"annotations":{},"name":"team-a-dev"}}
+    creationTimestamp: "2026-01-28T08:45:48Z"
+    labels:
+      kubernetes.io/metadata.name: team-a-dev
+    name: team-a-dev
+    resourceVersion: "553"
+    uid: b0a86e8e-48fd-4421-84f7-ca608f57fb70
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+- apiVersion: v1
+  kind: Namespace
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Namespace","metadata":{"annotations":{},"name":"infra"}}
+    creationTimestamp: "2026-01-28T08:45:48Z"
+    labels:
+      kubernetes.io/metadata.name: infra
+    name: infra
+    resourceVersion: "556"
+    uid: bdc75d40-9fc5-49a8-abc3-85b716267adc
+  spec:
+    finalizers:
+    - kubernetes
+  status:
+    phase: Active
+kind: List
+metadata:
+  resourceVersion: ""
