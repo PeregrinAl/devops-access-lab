@@ -1,0 +1,18 @@
+loki.source.file "k8s_audit" {
+  targets = [
+    {
+      path = "/var/log/k8s-audit/audit.log",
+      job     = "k8s-audit",
+      cluster = "kc",
+      source  = "k8s-audit",
+    },
+  ]
+  forward_to    = [loki.write.default.receiver]
+  tail_from_end = true
+}
+
+loki.write "default" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

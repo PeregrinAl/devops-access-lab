@@ -1,0 +1,40 @@
+services:
+  loki:
+    image: grafana/loki:3.6.0
+    user: "0:0"                 # чтобы не упираться в права на /loki
+    command: -config.file=/etc/loki/local-config.yaml
+    ports:
+      - "3100:3100"
+    volumes:
+      - loki-data:/loki
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.0.0
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - loki
+    restart: unless-stopped
+
+  alloy:
+    user: "0:0"
+    image: grafana/alloy:latest
+    ports:
+      - "12345:12345"
+    command: ["run", "/etc/alloy/config.alloy", "--server.http.listen-addr=0.0.0.0:12345"]
+    volumes:
+      - ./config.alloy:/etc/alloy/config.alloy:ro
+      - /root/devops-access-lab/k8s/audit/logs:/var/log/k8s-audit:ro
+    depends_on:
+      - loki
+    restart: unless-stopped
+
+volumes:
+  loki-data:
+  grafana-data:
